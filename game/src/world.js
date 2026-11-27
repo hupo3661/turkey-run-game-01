@@ -82,17 +82,18 @@ export function createWorld(random) {
     };
     state.obstacles.push(obstacle);
     // Corn arcs over jumpable obstacles; a low row trails a knife.
+    // Two cobs only: the turkey, the farmer and the corn stay readable.
     if (kind === KIND_KNIFE) {
-      for (let i = 0; i < 3; i += 1) {
-        state.pickups.push({ kind: 'corn', x: FIELD.width + 140 + i * 44, y: GROUND_FEET - 46, taken: false });
+      for (let i = 0; i < 2; i += 1) {
+        state.pickups.push({ kind: 'corn', x: FIELD.width + 140 + i * 48, y: GROUND_FEET - 46, taken: false });
       }
     } else {
       const arcTop = GROUND_FEET - size.height - 70;
-      for (let i = 0; i < 3; i += 1) {
-        state.pickups.push({ kind: 'corn', x: FIELD.width + 30 + i * 46, y: arcTop + Math.abs(i - 1) * 34, taken: false });
+      for (let i = 0; i < 2; i += 1) {
+        state.pickups.push({ kind: 'corn', x: FIELD.width + 40 + i * 52, y: arcTop + (i === 0 ? 26 : 0), taken: false });
       }
     }
-    if (random.next() < 0.14) {
+    if (random.next() < 0.08) {
       state.pickups.push({ kind: 'pumpkin', x: FIELD.width + random.range(120, 320), y: GROUND_FEET - 130, taken: false });
     }
   }
@@ -132,8 +133,8 @@ export function createWorld(random) {
     state.shake = 0.35;
     state.flash = 0.25;
     const box = turkeyBox();
-    burst(box.x + box.width / 2, box.y + box.height / 2, '#e8d8c0', 14, 260);
-    burst(box.x + box.width / 2, box.y + 10, '#c96a2e', 8, 200);
+    burst(box.x + box.width / 2, box.y + box.height / 2, '#e8d8c0', 8, 260);
+    burst(box.x + box.width / 2, box.y + 10, '#c96a2e', 4, 200);
     obstacle.passed = true;
     if (state.lives <= 0) {
       state.over = true;
@@ -187,7 +188,7 @@ export function createWorld(random) {
     if (state.dashing > 0) state.dashing = Math.max(0, state.dashing - dt);
 
     // Dust puffs while running on the ground.
-    if (!attract && !state.over && !t.airborne && random.next() < 0.25) {
+    if (!attract && !state.over && !t.airborne && random.next() < 0.12) {
       state.particles.push({
         x: t.x - 30, y: GROUND_FEET - 4, vx: random.range(-70, -20), vy: random.range(-50, -10),
         life: 0.5, max: 0.5, size: random.range(4, 9), colour: '#d9c49a',
@@ -305,7 +306,7 @@ export function createWorld(random) {
           state.gap += FARMER.cornGain * 3;
           events |= EVENT_PUMPKIN;
         }
-        burst(pickup.x, pickup.y, '#f2c94c', 8, 160);
+        burst(pickup.x, pickup.y, '#f2c94c', 5, 160);
       }
     }
 

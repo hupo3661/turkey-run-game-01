@@ -63,8 +63,9 @@ export function createRenderer(canvas) {
     ctx.arc(sunX, sunY, 52, 0, Math.PI * 2);
     ctx.fill();
     // Drifting clouds, placed by a hash so they are stable for a seed.
+    // Three only: the sky stays quiet so the playfield reads at a glance.
     ctx.fillStyle = 'rgba(255, 244, 224, 0.85)';
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 3; i += 1) {
       const speed = 12 + i * 3;
       const span = FIELD.width + 360;
       let x = ((hash(i + 11) * span - state.distance * 0.12 * speed * 0.12 - time * speed) % span + span) % span - 180;
@@ -79,7 +80,7 @@ export function createRenderer(canvas) {
     // Birds heading home.
     ctx.strokeStyle = 'rgba(60, 35, 15, 0.7)';
     ctx.lineWidth = 3;
-    for (let i = 0; i < 3; i += 1) {
+    for (let i = 0; i < 2; i += 1) {
       const bx = ((time * 40 + i * 420 + hash(i + 7) * 200) % (FIELD.width + 200)) - 100;
       const by = 90 + i * 46 + Math.sin(time * 2 + i) * 8;
       const flap = Math.sin(time * 9 + i * 2) * 6;
@@ -119,7 +120,7 @@ export function createRenderer(canvas) {
     drawBarn(barnX, FIELD.groundY - 96, pal);
     // Pine trees on the near ridge.
     ctx.fillStyle = pal.tree;
-    for (let i = 0; i < 9; i += 1) {
+    for (let i = 0; i < 5; i += 1) {
       const span = 1500;
       const tx = ((i * 173 - state.distance * 0.5) % span + span) % span - 110;
       const th = 46 + hash(i + 91) * 34;
@@ -175,7 +176,7 @@ export function createRenderer(canvas) {
     ctx.fillStyle = pal.path;
     ctx.fillRect(0, FIELD.groundY + 26, FIELD.width, 56);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
-    for (let i = 0; i < 26; i += 1) {
+    for (let i = 0; i < 12; i += 1) {
       const span = FIELD.width + 120;
       const px = ((i * 97 - state.distance) % span + span) % span - 60;
       ctx.beginPath();
@@ -183,7 +184,7 @@ export function createRenderer(canvas) {
       ctx.fill();
     }
     // Grass tufts and flowers scrolling past.
-    for (let i = 0; i < 30; i += 1) {
+    for (let i = 0; i < 14; i += 1) {
       const span = FIELD.width + 80;
       const gx = ((i * 113 - state.distance * 1.0) % span + span) % span - 40;
       const gy = FIELD.groundY + 8 + hash(i + 77) * 82;
@@ -197,7 +198,7 @@ export function createRenderer(canvas) {
       ctx.moveTo(gx + 9, gy);
       ctx.lineTo(gx + 14, gy - 10);
       ctx.stroke();
-      if (hash(i + 200) < 0.3) {
+      if (hash(i + 200) < 0.15) {
         ctx.fillStyle = hash(i + 210) < 0.5 ? '#e86a8a' : '#f2e6a0';
         ctx.beginPath();
         ctx.arc(gx + 4, gy - 16, 4, 0, Math.PI * 2);
@@ -206,7 +207,7 @@ export function createRenderer(canvas) {
     }
     // Fence posts marching past behind the path.
     ctx.fillStyle = '#7a5230';
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < 6; i += 1) {
       const span = FIELD.width + 160;
       const fx = ((i * 160 - state.distance) % span + span) % span - 80;
       ctx.fillRect(fx, FIELD.groundY - 34, 8, 34);
@@ -614,12 +615,12 @@ export function createRenderer(canvas) {
       const pulse = 0.75 + Math.sin(time * 8) * 0.25;
       ctx.globalAlpha = pulse;
       ctx.fillStyle = 'rgba(30, 8, 4, 0.75)';
-      roundRect(ctx, FIELD.width / 2 - 190, 96, 380, 34, 10);
+      roundRect(ctx, FIELD.width / 2 - 160, 92, 320, 30, 10);
       ctx.fill();
       ctx.fillStyle = '#ff8a7a';
-      ctx.font = 'bold 22px system-ui, sans-serif';
+      ctx.font = 'bold 19px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText("HE'S RIGHT BEHIND YOU!", FIELD.width / 2, 120);
+      ctx.fillText("HE'S RIGHT BEHIND YOU!", FIELD.width / 2, 113);
       ctx.globalAlpha = 1;
     }
   }
@@ -639,50 +640,50 @@ export function createRenderer(canvas) {
     const pal = PALETTES[state.level - 1];
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    // Score panel.
+    // Score panel, kept slim so the playfield underneath stays visible.
     ctx.fillStyle = pal.panel;
-    roundRect(ctx, 18, 14, 250, 64, 12);
+    roundRect(ctx, 18, 14, 220, 54, 12);
     ctx.fill();
     ctx.fillStyle = '#ffe9a8';
-    ctx.font = 'bold 26px system-ui, sans-serif';
-    ctx.fillText(`SCORE ${state.score}`, 32, 42);
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.fillText(`SCORE ${state.score}`, 32, 37);
     ctx.fillStyle = '#ffffff';
-    ctx.font = '16px system-ui, sans-serif';
-    ctx.fillText(`BEST ${Math.max(best, state.score)}`, 32, 66);
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText(`BEST ${Math.max(best, state.score)}`, 32, 58);
     // Distance progress to the forest gate.
     const barX = 300;
     const barW = FIELD.width - 620;
     ctx.fillStyle = pal.panel;
-    roundRect(ctx, barX, 14, barW, 64, 12);
+    roundRect(ctx, barX, 14, barW, 54, 12);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 17px system-ui, sans-serif';
+    ctx.font = 'bold 16px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.floor(state.distance)} m  ·  ${LEVEL_NAMES[state.level - 1]}`, barX + barW / 2, 38);
+    ctx.fillText(`${Math.floor(state.distance)} m  ·  ${LEVEL_NAMES[state.level - 1]}`, barX + barW / 2, 34);
     ctx.fillStyle = 'rgba(255,255,255,0.25)';
-    roundRect(ctx, barX + 18, 50, barW - 36, 12, 6);
+    roundRect(ctx, barX + 18, 44, barW - 36, 10, 5);
     ctx.fill();
     const progress = Math.min(1, state.distance / ESCAPE_DISTANCE);
     ctx.fillStyle = '#7fc94e';
-    roundRect(ctx, barX + 18, 50, (barW - 36) * progress, 12, 6);
+    roundRect(ctx, barX + 18, 44, (barW - 36) * progress, 10, 5);
     ctx.fill();
     // A little pine marks the forest gate at the bar's far end.
     ctx.fillStyle = '#2e5a2a';
     ctx.beginPath();
-    ctx.moveTo(barX + barW - 22, 30);
-    ctx.lineTo(barX + barW - 14, 44);
-    ctx.lineTo(barX + barW - 30, 44);
+    ctx.moveTo(barX + barW - 22, 26);
+    ctx.lineTo(barX + barW - 14, 40);
+    ctx.lineTo(barX + barW - 30, 40);
     ctx.closePath();
     ctx.fill();
     ctx.textAlign = 'left';
     // Lives and dash, right side.
     ctx.fillStyle = pal.panel;
-    roundRect(ctx, FIELD.width - 300, 14, 282, 64, 12);
+    roundRect(ctx, FIELD.width - 282, 14, 264, 54, 12);
     ctx.fill();
     // Lives as drawn hearts (no emoji font needed).
     for (let i = 0; i < 3; i += 1) {
-      const hx = FIELD.width - 272 + i * 30;
-      const hy = 36;
+      const hx = FIELD.width - 256 + i * 30;
+      const hy = 33;
       ctx.fillStyle = i < state.lives ? '#e5534b' : 'rgba(255,255,255,0.25)';
       ctx.beginPath();
       ctx.moveTo(hx, hy + 8);
@@ -692,21 +693,21 @@ export function createRenderer(canvas) {
     }
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 13px system-ui, sans-serif';
-    ctx.fillText('DASH  [SHIFT]', FIELD.width - 286, 68);
+    ctx.fillText('DASH  [SHIFT]', FIELD.width - 268, 60);
     ctx.fillStyle = 'rgba(255,255,255,0.25)';
-    roundRect(ctx, FIELD.width - 150, 56, 120, 12, 6);
+    roundRect(ctx, FIELD.width - 138, 48, 110, 10, 5);
     ctx.fill();
     ctx.fillStyle = state.dash >= 34 ? '#ffd94e' : '#c9a33c';
-    roundRect(ctx, FIELD.width - 150, 56, 120 * (state.dash / 100), 12, 6);
+    roundRect(ctx, FIELD.width - 138, 48, 110 * (state.dash / 100), 10, 5);
     ctx.fill();
     // Farmer distance gauge, under the score panel.
     ctx.fillStyle = pal.panel;
-    roundRect(ctx, 18, 88, 250, 30, 10);
+    roundRect(ctx, 18, 76, 220, 26, 10);
     ctx.fill();
     ctx.fillStyle = state.gap < 90 ? '#e5534b' : '#7fc94e';
-    ctx.font = 'bold 14px system-ui, sans-serif';
+    ctx.font = 'bold 13px system-ui, sans-serif';
     const gapText = state.gap < 90 ? 'FARMER CLOSE!' : `FARMER ${Math.round(state.gap)} px BACK`;
-    ctx.fillText(gapText, 30, 108);
+    ctx.fillText(gapText, 30, 94);
   }
 
   function panel(x, y, w, h) {

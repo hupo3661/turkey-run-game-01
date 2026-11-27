@@ -27,7 +27,7 @@ export const FARMER = {
   /** Gap in pixels between the farmer and the turkey when the run starts. */
   startGap: 170,
   /** The farmer closes in this fast (px/s) while the turkey dawdles. */
-  catchup: 16,
+  catchup: 18,
   /** Pixels the farmer gains when the turkey is hit. */
   hitGain: 60,
   /** Pixels the turkey pulls ahead per corn cob collected. */
@@ -37,10 +37,10 @@ export const FARMER = {
 };
 
 export const RUN = {
-  startSpeed: 300,
-  maxSpeed: 560,
+  startSpeed: 320,
+  maxSpeed: 600,
   /** Speed gained per metre run. */
-  accelPerMetre: 0.16,
+  accelPerMetre: 0.18,
   dashSpeed: 780,
   dashTime: 0.7,
   dashCost: 34,
@@ -50,11 +50,13 @@ export const RUN = {
 export const LIVES = 3;
 
 export const OBSTACLE = {
-  /** Seconds between spawns at the start, shrinking as the run goes on. */
-  interval: 1.05,
-  intervalMin: 0.5,
+  /** Seconds between spawns at the start, shrinking as the run goes on.
+   *  Kept roomy on purpose: fewer obstacles, further apart, so the turkey,
+   *  the farmer and the corn stay readable at a glance. */
+  interval: 1.45,
+  intervalMin: 0.85,
   /** Spawn interval shrinks by this much per level. */
-  intervalPerLevel: 0.09,
+  intervalPerLevel: 0.06,
 };
 
 export const CORN = { points: 10, size: 30 };

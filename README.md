@@ -18,7 +18,7 @@ then open http://localhost:8080. No build step, no network: the game is plain HT
 
 ## How it plays
 
-- **Goal:** run 1,500 m to the forest gate. Each 500 m is a new level — the farmyard at dawn, the golden cornfield, the violet forest edge — faster and denser with hazards.
+- **Goal:** run 1,500 m to the forest gate. Each 500 m is a new level — the farmyard at dawn, the golden cornfield, the violet forest edge — faster, with the farmer pressing harder. Hazards stay spaced out so the turkey, the farmer and the corn are always easy to read.
 - **Move:** Space / ↑ / W or click to jump; ↓ / S or tap low on the screen to slide; Shift / X to dash (costs dash meter, refilled by corn). P pauses, R restarts, M mutes.
 - **The farmer:** he chases from behind and never stops. Hitting an obstacle costs a life and lets him gain on you; collecting corn and dashing pull you ahead. If he catches up, or you run out of your 3 lives, you're caught. Reach the gate and you escape.
 - **Scoring:** distance in metres, plus 10 per corn cob, 50 per pumpkin, 15 per clean dodge. Best score is kept in the browser.
